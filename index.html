@@ -4,150 +4,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Princess Elsa ❤️</title>
+<title>For My Princess Elsa 👑</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    font-family: Georgia, serif;
-    background: linear-gradient(135deg, #ffe0ec, #f8b5d0, #e8c5ff);
-    color: #8b2450;
-    text-align: center;
+    margin: 0;
     min-height: 100vh;
-    padding: 35px 18px;
+    font-family: Georgia, serif;
+    color: #9b3263;
+    background: linear-gradient(135deg,#fce1f0,#edc9ff,#ffe6f1);
+    text-align: center;
+    overflow-x: hidden;
 }
 
-.container {
-    max-width: 650px;
-    margin: 35px auto;
-    background: rgba(255,255,255,0.75);
+.stars {
+    font-size: 23px;
+    letter-spacing: 12px;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 550px;
+    background: rgba(255,255,255,.78);
+    border: 2px solid white;
+    border-radius: 30px;
     padding: 35px 22px;
-    border-radius: 25px;
-    box-shadow: 0 10px 35px #bd719566;
+    box-shadow: 0 10px 40px #c77aa855;
+}
+
+.crown {
+    font-size: 45px;
 }
 
 h1 {
-    font-size: 36px;
-    margin-bottom: 18px;
+    font-size: 34px;
+    color: #c33e78;
 }
 
-.heart {
-    font-size: 55px;
-    margin: 20px;
-    animation: beat 1s infinite;
-}
-
-@keyframes beat {
-    50% { transform: scale(1.2); }
-}
-
-p {
-    font-size: 18px;
+.subtitle {
+    font-size: 17px;
     line-height: 1.8;
-    margin: 18px 0;
+}
+
+.envelope {
+    font-size: 100px;
+    margin: 20px;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
 }
 
 button {
-    background: #e75480;
+    background: linear-gradient(45deg,#e75480,#b65bd4);
     color: white;
     border: none;
-    padding: 14px 25px;
-    border-radius: 30px;
+    border-radius: 40px;
+    padding: 16px 27px;
     font-size: 17px;
+    font-family: Georgia,serif;
     cursor: pointer;
-    margin-top: 20px;
+    box-shadow: 0 5px 18px #d77aa977;
 }
 
-button:hover {
-    background: #c92f64;
+button:active {
+    transform: scale(.96);
 }
 
-#secret {
+#letter {
     display: none;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message {
+    font-size: 18px;
+    line-height: 1.9;
     margin-top: 25px;
-    font-size: 19px;
-    line-height: 1.8;
+}
+
+.heart {
+    font-size: 40px;
+    animation: float 2s infinite;
 }
 
 footer {
     margin-top: 30px;
-    font-size: 15px;
+    font-size: 14px;
 }
+
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<section class="screen" id="welcome">
 
-    <div class="heart">❤️</div>
+<div class="card">
 
-    <h1>Happy New Year, Princess Elsa!</h1>
+<div class="stars">✨ ⭐ ✨ ⭐ ✨</div>
 
-    <p>
-    To the most special person in my life,
-    this little website is just for you.
-    </p>
+<div class="crown">👑</div>
 
-    <p>
-    Another year begins, and my favourite
-    wish is still to have you beside me.
-    </p>
+<h1>For My Princess Elsa</h1>
 
-    <button onclick="showLove()">
-        Open Your Surprise 💌
-    </button>
+<p class="subtitle">
+A little fairytale, a little magic,
+and a whole lot of love...
+</p>
 
-    <div id="secret">
+<div class="envelope">💌</div>
 
-        <h2>My Promise To You ❤️</h2>
+<p class="subtitle">
+A special letter is waiting for you,
+my princess.
+</p>
 
-        <p>
-        Four years together... with so many
-        difficulties, patience, love and trust
-        in each other.
-        </p>
+<button onclick="openLetter()">
+OPEN MY HEART 💗
+</button>
 
-        <p>
-        In this new year, I promise you that
-        I will try my best to become the best
-        life partner for you.
-        </p>
-
-        <p>
-        I know we won't have perfect days
-        every time, but I want us to face
-        every difficulty together.
-        </p>
-
-        <p>
-        Thank you for being a beautiful part
-        of my life. I want many more New Years
-        with you.
-        </p>
-
-        <h2>Forever Yours ❤️</h2>
-
-        <div class="heart">💗</div>
-
-    </div>
-
-    <footer>
-        Made with endless love, just for you.
-        <br>
-        From someone who loves you endlessly ❤️
-    </footer>
-
+<div class="stars" style="margin-top:25px">
+✨ 💕 ✨ 💕 ✨
 </div>
 
+</div>
+</section>
+
+<section class="screen" id="letter" style="display:none">
+
+<div class="card">
+
+<div class="crown">👑</div>
+
+<h1>Happy New Year, Princess!</h1>
+
+<div class="heart">❤️</div>
+
+<p class="message">
+To my favourite person,
+<br><br>
+Four years together... with so many
+difficulties, patience, love and trust
+in each other.
+<br><br>
+In this new year, I am going to promise
+you that I will try to be the best
+life partner for you.
+<br><br>
+I know that our journey won't always
+be perfect, but I promise to keep
+choosing you, understanding you and
+standing beside you.
+<br><br>
+Thank you for being a beautiful part
+of my life.
+<br><br>
+May this year bring us more happiness,
+more memories and more reasons to smile.
+<br><br>
+<strong>Forever yours, Princess Elsa. ❤️</strong>
+</p>
+
+<div class="heart">💗</div>
+
+<h2>Our fairytale continues...</h2>
+
+<footer>
+Made with endless love, just for you. ✨
+</footer>
+
+</div>
+</section>
+
 <script>
-function showLove() {
-    document.getElementById("secret").style.display = "block";
+function openLetter() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("letter").style.display = "flex";
+    window.scrollTo(0,0);
 }
 </script>
 
