@@ -4,116 +4,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Princess Elsa 👑</title>
+<title>For Madam Ji 💗</title>
 
 <style>
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Georgia, serif;
-    color: #9b3263;
-    background: linear-gradient(135deg,#fce1f0,#edc9ff,#ffe6f1);
-    text-align: center;
-    overflow-x: hidden;
-}
-
-.stars {
-    font-size: 23px;
-    letter-spacing: 12px;
-    animation: sparkle 2s infinite alternate;
-}
-
-@keyframes sparkle {
-    from { opacity: .5; }
-    to { opacity: 1; }
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: #a42e65;
+  background: linear-gradient(135deg,#ffd9e9,#e9c9ff,#fff0f6);
+  overflow-x: hidden;
 }
 
 .screen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
 
 .card {
-    width: 100%;
-    max-width: 550px;
-    background: rgba(255,255,255,.78);
-    border: 2px solid white;
-    border-radius: 30px;
-    padding: 35px 22px;
-    box-shadow: 0 10px 40px #c77aa855;
-}
-
-.crown {
-    font-size: 45px;
+  width: 100%;
+  max-width: 550px;
+  padding: 35px 22px;
+  text-align: center;
+  border-radius: 30px;
+  background: rgba(255,255,255,.78);
+  border: 2px solid white;
+  box-shadow: 0 10px 40px #bc639755;
 }
 
 h1 {
-    font-size: 34px;
-    color: #c33e78;
+  font-size: 36px;
+  color: #c52e73;
 }
 
-.subtitle {
-    font-size: 17px;
-    line-height: 1.8;
-}
-
-.envelope {
-    font-size: 100px;
-    margin: 20px;
-    animation: float 2s infinite ease-in-out;
-}
-
-@keyframes float {
-    50% { transform: translateY(-12px); }
+p {
+  line-height: 1.9;
+  font-size: 18px;
 }
 
 button {
-    background: linear-gradient(45deg,#e75480,#b65bd4);
-    color: white;
-    border: none;
-    border-radius: 40px;
-    padding: 16px 27px;
-    font-size: 17px;
-    font-family: Georgia,serif;
-    cursor: pointer;
-    box-shadow: 0 5px 18px #d77aa977;
+  border: none;
+  border-radius: 35px;
+  padding: 15px 27px;
+  font-size: 17px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(45deg,#ed639b,#b75bc9);
+  box-shadow: 0 5px 15px #c77a9b66;
+  margin: 10px;
 }
 
 button:active {
-    transform: scale(.96);
+  transform: scale(.95);
 }
 
-#letter {
-    display: none;
-    animation: appear 1.5s ease;
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.message {
-    font-size: 18px;
-    line-height: 1.9;
-    margin-top: 25px;
+#no {
+  background: #aa8b9c;
+  position: relative;
 }
 
 .heart {
-    font-size: 40px;
-    animation: float 2s infinite;
+  font-size: 55px;
+  animation: heartbeat 1s infinite;
 }
 
-footer {
-    margin-top: 30px;
-    font-size: 14px;
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+.float {
+  position: fixed;
+  bottom: -30px;
+  font-size: 23px;
+  pointer-events: none;
+  animation: rise 6s linear forwards;
+  z-index: 5;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+#letter {
+  animation: fade 1.5s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.envelope {
+  font-size: 95px;
+  margin: 15px;
+}
+
+.final {
+  color: #d52f78;
+  font-size: 35px;
+  animation: heartbeat 1s infinite;
 }
 
 </style>
@@ -121,91 +125,202 @@ footer {
 
 <body>
 
-<section class="screen" id="welcome">
+<!-- FIRST SCENE -->
 
-<div class="card">
+<section class="screen" id="question">
+  <div class="card">
 
-<div class="stars">✨ ⭐ ✨ ⭐ ✨</div>
+    <div class="heart">💗</div>
 
-<div class="crown">👑</div>
+    <h1>DO YOU LOVE ME???</h1>
 
-<h1>For My Princess Elsa</h1>
+    <p>Be honest, Madam Ji! 🥺</p>
 
-<p class="subtitle">
-A little fairytale, a little magic,
-and a whole lot of love...
-</p>
+    <div>
+      <button onclick="yes()">YES ❤️</button>
+      <button id="no" onclick="no()">NO 🙈</button>
+    </div>
 
-<div class="envelope">💌</div>
+    <p id="reaction"></p>
 
-<p class="subtitle">
-A special letter is waiting for you,
-my princess.
-</p>
+    <p>Say yes is going up... 😂💕</p>
 
-<button onclick="openLetter()">
-OPEN MY HEART 💗
-</button>
-
-<div class="stars" style="margin-top:25px">
-✨ 💕 ✨ 💕 ✨
-</div>
-
-</div>
+  </div>
 </section>
 
-<section class="screen" id="letter" style="display:none">
+<!-- SECOND SCENE -->
 
-<div class="card">
+<section class="screen hidden" id="welcome">
+  <div class="card">
 
-<div class="crown">👑</div>
+    <div class="heart">👑</div>
 
-<h1>Happy New Year, Princess!</h1>
+    <h1>HEHEHE! I KNEW IT!</h1>
 
-<div class="heart">❤️</div>
+    <p>
+      I LOVE YOU TOO, MADAM JI! 😭❤️
+    </p>
 
-<p class="message">
-To my favourite person,
-<br><br>
-Four years together... with so many
-difficulties, patience, love and trust
-in each other.
-<br><br>
-In this new year, I am going to promise
-you that I will try to be the best
-life partner for you.
-<br><br>
-I know that our journey won't always
-be perfect, but I promise to keep
-choosing you, understanding you and
-standing beside you.
-<br><br>
-Thank you for being a beautiful part
-of my life.
-<br><br>
-May this year bring us more happiness,
-more memories and more reasons to smile.
-<br><br>
-<strong>Forever yours, Princess Elsa. ❤️</strong>
-</p>
+    <div class="envelope">💌</div>
 
-<div class="heart">💗</div>
+    <p>A little letter from my heart...</p>
 
-<h2>Our fairytale continues...</h2>
+    <button onclick="openLetter()">
+      OPEN MY LETTER 💗
+    </button>
 
-<footer>
-Made with endless love, just for you. ✨
-</footer>
+  </div>
+</section>
 
-</div>
+<!-- THIRD SCENE -->
+
+<section class="screen hidden" id="letter">
+  <div class="card">
+
+    <div class="heart">👑</div>
+
+    <h1>Happy New Year, Madam Ji!</h1>
+
+    <div class="envelope">💌</div>
+
+    <p>
+      <b>Four New Years Together... ❤️</b>
+      <br><br>
+
+      Four New Years together... with so many
+      difficulties, endless patience, love and
+      trust in each other. 🥹💗
+
+      <br><br>
+
+      As we step into another beautiful year,
+      I want to promise you that I'll keep
+      trying my best to become the best
+      life partner for you.
+
+      <br><br>
+
+      I honestly can't explain how much I love
+      you. Words will never be enough to
+      describe what you mean to me.
+
+      <br><br>
+
+      So, I thought of putting in a little
+      effort to make you smile, because
+      sometimes even the smallest efforts
+      can express the biggest feelings. 🫶🏻
+
+      <br><br>
+
+      Maybe you can forgive me for my mistakes,
+      give me a little mercy, and let that
+      beautiful faint smile of yours appear,
+      followed by those adorable blushes. 🙈🌷
+
+      <br><br>
+
+      I don't promise that I'll be perfect,
+      but I promise that I'll keep learning,
+      improving and choosing us.
+
+      <br><br>
+
+      <b>Lobbb uu, Madam Ji! 😭❤️</b>
+
+    </p>
+
+    <button onclick="finalSurprise()">
+      ONE LAST THING... 💗
+    </button>
+
+  </div>
+</section>
+
+<!-- FINAL SCENE -->
+
+<section class="screen hidden" id="final">
+  <div class="card">
+
+    <div class="heart">❤️</div>
+
+    <h1>JUST FOR YOU...</h1>
+
+    <div class="final">
+      LOBBB UUU<br>
+      SOOO MUCHHH
+    </div>
+
+    <p>
+      MADAM JI!!! 🥺💕
+    </p>
+
+    <div class="heart">💗</div>
+
+    <p>
+      Forever and always... ❤️
+    </p>
+
+    <p>Made with endless love. 👑</p>
+
+  </div>
 </section>
 
 <script>
-function openLetter() {
-    document.getElementById("welcome").style.display = "none";
-    document.getElementById("letter").style.display = "flex";
-    window.scrollTo(0,0);
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
 }
+
+function hearts() {
+  const symbols = ["❤️","💕","💗","✨","🌸"];
+
+  const h = document.createElement("div");
+  h.className = "float";
+  h.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+  h.style.left = Math.random()*100 + "vw";
+
+  document.body.appendChild(h);
+
+  setTimeout(() => h.remove(),6000);
+}
+
+setInterval(hearts,500);
+
+function yes() {
+  show("welcome");
+}
+
+function no() {
+  const messages = [
+    "IK YOU ARE ANGRY WITH ME! 🥺",
+    "BUT I STILL HOPE YOU LOVE ME! 🙈",
+    "MADAM JI, PLEASE SMILE! 💗",
+    "OKAY OKAY, I'LL WAIT! 😂"
+  ];
+
+  document.getElementById("reaction").innerHTML =
+    messages[Math.floor(Math.random()*messages.length)];
+
+  const btn = document.getElementById("no");
+  btn.style.transform =
+    "translate(" + (Math.random()*100-50) + "px," +
+    (Math.random()*50-25) + "px)";
+}
+
+function openLetter() {
+  show("letter");
+}
+
+function finalSurprise() {
+  show("final");
+}
+
 </script>
 
 </body>
